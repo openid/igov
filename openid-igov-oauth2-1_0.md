@@ -1013,12 +1013,13 @@ refresh-token binding to be replaced or removed. Refresh-token rotation
 and DPoP-key rotation are distinct operations. This profile does not define
 an in-band mechanism to rebind an existing refresh token to a new DPoP key.
 
-When a refresh token is not DPoP-key-bound, the client MAY use a different
-DPoP key in a subsequent refresh request. Subject to the other requirements
-of this profile, the authorization server MUST NOT reject that request
-solely because the DPoP key differs from one used previously. The newly
-issued DPoP-bound access token MUST be bound to the key in the validated
-proof accompanying that refresh request.
+Refresh tokens issued to confidential clients are sender-constrained 
+through client authentication, as described in Section 5 of {{RFC9449}}, 
+and are not bound to a DPoP key. A client MAY use a different DPoP key in a 
+subsequent refresh request, and the authorization server MUST NOT reject 
+that request solely because the DPoP key differs from one used previously. 
+The newly issued DPoP-bound access token MUST be bound to the key in the 
+validated proof accompanying that refresh request.
 
 ## Response to Authorization Requests {#response-to-authorization-requests}
 
