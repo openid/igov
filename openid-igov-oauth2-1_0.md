@@ -578,10 +578,12 @@ mutually-authenticated transport layer security (mTLS) request method defined in
 
 A client using `private_key_jwt` MUST include a signed `client_assertion`
 and the corresponding `client_assertion_type` in the token request, as
-specified in {{RFC7523}}. The assertion MUST be signed with the client's
-authentication key. The token request itself is not a JWT. A client using
-mTLS authentication MUST make the request over a mutually authenticated
-TLS connection in accordance with {{RFC8705}}.
+specified in {{RFC7523}} as updated by {{RFC10070}}. The assertion MUST be
+signed with the client's authentication key. Its `aud` claim MUST contain
+the authorization server's issuer identifier {{RFC8414}} as its sole value,
+expressed as a JSON string. The token request itself is not a JWT. A client
+using mTLS authentication MUST make the request over a mutually
+authenticated TLS connection in accordance with {{RFC8705}}.
 
 A client requesting a DPoP-bound access token MUST include a valid proof
 in the `DPoP` HTTP request header field. This applies to each supported
