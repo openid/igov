@@ -1026,6 +1026,11 @@ validated proof accompanying that refresh request.
 Authorization servers respond to an Authorization Request from a client with an Authorization
 Response. The following fields MUST be included in the response:
 
+iss
+:   REQUIRED. The iss parameter value is the issuer identifier of the authorization server that created 
+    the authorization response, as defined in {{RFC8414}}. Its value MUST be a URL that uses the https scheme 
+    without any query or fragment components.
+
 state
 :   REQUIRED. The value of the state parameter passed in in the authentication request. This value
     MUST match exactly.
