@@ -416,6 +416,10 @@ A client registered to obtain DPoP-bound access tokens MUST set
 metadata. The corresponding authorization server enforcement requirements
 are specified in {{sender-constrained-tokens}}.
 
+Authorization servers MUST NOT permit clients to register conflicting access token sender constraining 
+requirements at client registration, but MUST NOT prohibit use of mTLS client authentication combined 
+with DPoP-bound access tokens.
+
 Client authentication and access-token sender-constraining are separate
 requirements. Clients MUST register the authentication credentials and
 metadata appropriate to their selected authentication method, as specified
