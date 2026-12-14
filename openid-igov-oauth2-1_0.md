@@ -277,7 +277,7 @@ the progress of specifications of post-quantum cryptography.
 
 Connections MUST negotiate TLS 1.2 or a later version. TLS 1.0 and
 TLS 1.1 MUST NOT be used, as specified in {{RFC8996}}.
-Each originator of a TLS connection MUST verify the destination's certificate. 
+Each originator of a TLS connection MUST verify the destination's certificate.
 The following TLS 1.2 cipher suites are recommended in Section 4.2
 of {{RFC9325}}:
 
