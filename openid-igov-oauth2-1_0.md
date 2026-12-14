@@ -1089,7 +1089,7 @@ sub
     required claim.
 
 aud
-:   REQUIRED. A nonempty JSON array identifying the protected resources
+:   REQUIRED. A nonempty string or JSON array identifying the protected resources
     for which the access token is intended. The authorization server MUST
     determine the intended audience before issuing the token, as described
     in Section 3 of {{RFC9068}}. Lack of an explicitly requested resource
