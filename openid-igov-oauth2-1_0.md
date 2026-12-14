@@ -322,9 +322,9 @@ browser-side ("preload") HSTS policy enforcement to further mitigate TLS downgra
 
 ### DPoP Proof Validation and Replay Prevention {#DPoPValidation}
 
-Authorization servers and protected resources processing DPoP requests MUST
-perform the applicable proof checks in Section 4.3 of {{RFC9449}}, together
-with the requirements for the endpoint receiving the request.
+Authorization servers and protected resources processing DPoP requests MUST 
+perform the applicable proof checks in Section 4.3 of {{RFC9449}}, the replay-prevention 
+requirements below (see also Section 11.1 of {{RFC9449}}), and the requirements for the endpoint receiving the request.
 
 A validator MUST accept proofs only within a bounded validity period. Its
 proof-freshness policy MUST document the acceptance window, permitted clock
