@@ -699,9 +699,11 @@ request method defined in
 
 For `private_key_jwt`, the authorization server MUST validate the
 `client_assertion` and `client_assertion_type` in accordance with
-{{RFC7523}}, using the public keys registered for that client. For mTLS
-client authentication, it MUST authenticate the client in accordance with
-the selected method in Section 2 of {{RFC8705}}.
+{{RFC7523}} as updated by {{RFC10070}}, using the public keys registered for
+that client. It MUST reject any assertion whose `aud` claim does not contain
+its issuer identifier as the sole value. For mTLS client authentication, it
+MUST authenticate the client in accordance with the selected method in
+Section 2 of {{RFC8705}}.
 
 The authorization server MUST validate redirect URIs for the authorization
 code grant against the client's registered redirect URIs.
