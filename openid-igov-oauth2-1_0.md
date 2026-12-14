@@ -848,9 +848,13 @@ response\_types\_supported
     `code` for the authorization code flow required by this profile.
 
 grant\_types\_supported
-:   A JSON array of supported grant types. It MUST include
-    `authorization_code`, and MUST include `refresh_token` when refresh
+:   A JSON array of supported grant types. It MUST include\n    `authorization_code`, and MUST include `refresh_token` when refresh
     tokens are issued and `client_credentials` when that grant is supported.
+    
+introspection\_endpoint\\_auth\_methods\_supported
+:   A JSON array of authentication methods supported by the introspection
+    endpoint, as defined in {{RFC8414}}. It MUST include at least one of
+        `private_key_jwt`, `tls_client_auth`, or `self_signed_tls_client_auth`.
 
 revocation\_endpoint
 :   The fully qualified URL of the server's revocation endpoint defined by
