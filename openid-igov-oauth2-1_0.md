@@ -262,7 +262,11 @@ supported sender-constraining mechanism for each access token. This profile
 permits either mTLS certificate-bound access tokens or DPoP-bound access
 tokens; it does not require every component to support both mechanisms.
 Components MUST NOT fall back to unconstrained access tokens when a common
-sender-constraining mechanism is unavailable.
+sender-constraining mechanism is unavailable. Protected resources SHOULD
+advertise the mechanisms they accept using the
+`tls_client_certificate_bound_access_tokens`,
+`dpop_bound_access_tokens_required`, and `dpop_signing_alg_values_supported`
+metadata parameters defined in {{RFC9728}}.
 
 General-purpose implementations MAY support additional features for
 interactions outside this profile. Such support MUST NOT relax the
