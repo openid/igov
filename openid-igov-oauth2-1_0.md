@@ -1132,10 +1132,21 @@ fields:
 kid
 :   The key ID of the key pair used to sign this token
 
-Refresh tokens SHOULD be signed with {{RFC7515}} using the authorization
-server's access-token signing key. They need not contain the same claims
-as access tokens. The authorization server MUST distinguish refresh tokens
-from access tokens when validating them, in accordance with {{RFC8725}}.
+The format of refresh tokens is determined by the authorization server.
+Refresh tokens are intended for use only with the authorization server,
+as described in Section 1.5 of {{RFC6749}}.
+
+The authorization server MUST distinguish refresh tokens from access
+tokens and other token types when validating them. For JWT refresh
+tokens, the validation rules MUST be mutually exclusive with those for
+other JWT types issued by the authorization server, as described in
+Section 3.12 of {{RFC8725}}.
+
+JWT refresh tokens SHOULD use an explicit, refresh-token-specific `typ`
+value, as described in Section 3.11 of {{RFC8725}}. When explicit typing
+is used to distinguish token types, validation MUST require the expected
+refresh-token type.
+
 Any confirmation information in a refresh token MUST represent the actual
 refresh-token binding policy in {{refresh-tokens}}, rather than an
 assumption that the access-token binding also applies to the refresh token.
