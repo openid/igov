@@ -18,7 +18,7 @@ limited to consumer-to-government deployments.
 <meta content="openid-igov-oauth2-1_10" name="ietf.draft">
 <!-- Generator version information:
   xml2rfc 3.35.0
-    Python 3.12.3
+    Python 3.14.4
     ConfigArgParse 1.9.0
     google-i18n-address 3.1.1
     intervaltree 3.2.1
@@ -1228,7 +1228,7 @@ li > p:last-of-type:only-child {
 <thead><tr>
 <td class="left"></td>
 <td class="center">iGov OAuth 2.0</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Burgin &amp; Clancy</td>
@@ -1243,7 +1243,7 @@ li > p:last-of-type:only-child {
 <dd class="workgroup">OpenID iGov Working Group</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11" class="published">November 2026</time>
+<time datetime="2026-12" class="published">December 2026</time>
     </dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
@@ -1545,7 +1545,11 @@ supported sender-constraining mechanism for each access token. This profile
 permits either mTLS certificate-bound access tokens or DPoP-bound access
 tokens; it does not require every component to support both mechanisms.
 Components MUST NOT fall back to unconstrained access tokens when a common
-sender-constraining mechanism is unavailable.<a href="#section-1.3-6" class="pilcrow">¶</a></p>
+sender-constraining mechanism is unavailable. Protected resources SHOULD
+advertise the mechanisms they accept using the
+<code>tls_client_certificate_bound_access_tokens</code>,
+<code>dpop_bound_access_tokens_required</code>, and <code>dpop_signing_alg_values_supported</code>
+metadata parameters defined in <span>[<a href="#RFC9728" class="cite xref">RFC9728</a>]</span>.<a href="#section-1.3-6" class="pilcrow">¶</a></p>
 <p id="section-1.3-7">General-purpose implementations MAY support additional features for
 interactions outside this profile. Such support MUST NOT relax the
 requirements for interactions conducted under this profile. Interactions
@@ -1561,8 +1565,8 @@ with non-iGov components are outside the scope of this specification.<a href="#s
 services remain secure as threats and standards evolve. Implementers of this profile SHOULD monitor
 the progress of specifications of post-quantum cryptography.<a href="#section-1.4-1" class="pilcrow">¶</a></p>
 <p id="section-1.4-2">Connections MUST negotiate TLS 1.2 or a later version. TLS 1.0 and
-TLS 1.1 MUST NOT be used, as specified in <span>[<a href="#RFC8996" class="cite xref">RFC8996</a>]</span>.<br>
-Each originator of a TLS connection MUST verify the destination's certificate. 
+TLS 1.1 MUST NOT be used, as specified in <span>[<a href="#RFC8996" class="cite xref">RFC8996</a>]</span>.
+Each originator of a TLS connection MUST verify the destination's certificate.
 The following TLS 1.2 cipher suites are recommended in Section 4.2
 of <span>[<a href="#RFC9325" class="cite xref">RFC9325</a>]</span>:<a href="#section-1.4-2" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
@@ -1613,9 +1617,9 @@ browser-side ("preload") HSTS policy enforcement to further mitigate TLS downgra
           <h4 id="name-dpop-proof-validation-and-r">
 <a href="#section-1.4.1" class="section-number selfRef">1.4.1. </a><a href="#name-dpop-proof-validation-and-r" class="section-name selfRef">DPoP Proof Validation and Replay Prevention</a>
           </h4>
-<p id="section-1.4.1-1">Authorization servers and protected resources processing DPoP requests MUST
-perform the applicable proof checks in Section 4.3 of <span>[<a href="#RFC9449" class="cite xref">RFC9449</a>]</span>, together
-with the requirements for the endpoint receiving the request.<a href="#section-1.4.1-1" class="pilcrow">¶</a></p>
+<p id="section-1.4.1-1">Authorization servers and protected resources processing DPoP requests MUST 
+perform the applicable proof checks in Section 4.3 of <span>[<a href="#RFC9449" class="cite xref">RFC9449</a>]</span>, the replay-prevention 
+requirements below (see also Section 11.1 of <span>[<a href="#RFC9449" class="cite xref">RFC9449</a>]</span>), and the requirements for the endpoint receiving the request.<a href="#section-1.4.1-1" class="pilcrow">¶</a></p>
 <p id="section-1.4.1-2">A validator MUST accept proofs only within a bounded validity period. Its
 proof-freshness policy MUST document the acceptance window, permitted clock
 skew, and any nonce-validity rules that affect that period.<a href="#section-1.4.1-2" class="pilcrow">¶</a></p>
@@ -1733,12 +1737,15 @@ not require this value to be <code>true</code>.<a href="#section-2.3-3" class="p
 <code>dpop_bound_access_tokens</code> to the JSON boolean <code>true</code> in its registration
 metadata. The corresponding authorization server enforcement requirements
 are specified in <a href="#sender-constrained-tokens" class="auto internal xref">Section 3.1.6</a>.<a href="#section-2.3-4" class="pilcrow">¶</a></p>
-<p id="section-2.3-5">Client authentication and access-token sender-constraining are separate
+<p id="section-2.3-5">Authorization servers MUST NOT permit clients to register conflicting access token sender constraining 
+requirements at client registration, but MUST NOT prohibit use of mTLS client authentication combined 
+with DPoP-bound access tokens.<a href="#section-2.3-5" class="pilcrow">¶</a></p>
+<p id="section-2.3-6">Client authentication and access-token sender-constraining are separate
 requirements. Clients MUST register the authentication credentials and
 metadata appropriate to their selected authentication method, as specified
 in <a href="#RequestsToTokenEndpoint" class="auto internal xref">Section 2.6.2</a> and <a href="#client-keys" class="auto internal xref">Section 2.6.3</a>. Merely using a
 certificate to sender-constrain access tokens does not require registering
-that certificate's subject DN as a client-authentication identity.<a href="#section-2.3-5" class="pilcrow">¶</a></p>
+that certificate's subject DN as a client-authentication identity.<a href="#section-2.3-6" class="pilcrow">¶</a></p>
 <div id="RedirectURI">
 <section id="section-2.3.1">
           <h4 id="name-redirect-uri">
@@ -1904,10 +1911,12 @@ mutually-authenticated transport layer security (mTLS) request method defined in
 <span><a href="#RFC8705" class="internal xref">OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</a> [<a href="#RFC8705" class="cite xref">RFC8705</a>]</span>.<a href="#section-2.6.2-1" class="pilcrow">¶</a></p>
 <p id="section-2.6.2-2">A client using <code>private_key_jwt</code> MUST include a signed <code>client_assertion</code>
 and the corresponding <code>client_assertion_type</code> in the token request, as
-specified in <span>[<a href="#RFC7523" class="cite xref">RFC7523</a>]</span>. The assertion MUST be signed with the client's
-authentication key. The token request itself is not a JWT. A client using
-mTLS authentication MUST make the request over a mutually authenticated
-TLS connection in accordance with <span>[<a href="#RFC8705" class="cite xref">RFC8705</a>]</span>.<a href="#section-2.6.2-2" class="pilcrow">¶</a></p>
+specified in <span>[<a href="#RFC7523" class="cite xref">RFC7523</a>]</span> as updated by <span>[<a href="#RFC10070" class="cite xref">RFC10070</a>]</span>. The assertion MUST be
+signed with the client's authentication key. Its <code>aud</code> claim MUST contain
+the authorization server's issuer identifier <span>[<a href="#RFC8414" class="cite xref">RFC8414</a>]</span> as its sole value,
+expressed as a JSON string. The token request itself is not a JWT. A client
+using mTLS authentication MUST make the request over a mutually
+authenticated TLS connection in accordance with <span>[<a href="#RFC8705" class="cite xref">RFC8705</a>]</span>.<a href="#section-2.6.2-2" class="pilcrow">¶</a></p>
 <p id="section-2.6.2-3">A client requesting a DPoP-bound access token MUST include a valid proof
 in the <code>DPoP</code> HTTP request header field. This applies to each supported
 grant type, including <code>authorization_code</code>, <code>refresh_token</code>, and
@@ -2049,9 +2058,11 @@ request method defined in
 <span><a href="#RFC8705" class="internal xref">OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</a> [<a href="#RFC8705" class="cite xref">RFC8705</a>]</span>.<a href="#section-3.1.2-1" class="pilcrow">¶</a></p>
 <p id="section-3.1.2-2">For <code>private_key_jwt</code>, the authorization server MUST validate the
 <code>client_assertion</code> and <code>client_assertion_type</code> in accordance with
-<span>[<a href="#RFC7523" class="cite xref">RFC7523</a>]</span>, using the public keys registered for that client. For mTLS
-client authentication, it MUST authenticate the client in accordance with
-the selected method in Section 2 of <span>[<a href="#RFC8705" class="cite xref">RFC8705</a>]</span>.<a href="#section-3.1.2-2" class="pilcrow">¶</a></p>
+<span>[<a href="#RFC7523" class="cite xref">RFC7523</a>]</span> as updated by <span>[<a href="#RFC10070" class="cite xref">RFC10070</a>]</span>, using the public keys registered for
+that client. It MUST reject any assertion whose <code>aud</code> claim does not contain
+its issuer identifier as the sole value. For mTLS client authentication, it
+MUST authenticate the client in accordance with the selected method in
+Section 2 of <span>[<a href="#RFC8705" class="cite xref">RFC8705</a>]</span>.<a href="#section-3.1.2-2" class="pilcrow">¶</a></p>
 <p id="section-3.1.2-3">The authorization server MUST validate redirect URIs for the authorization
 code grant against the client's registered redirect URIs.<a href="#section-3.1.2-3" class="pilcrow">¶</a></p>
 <p id="section-3.1.2-4">Client authentication, PKCE validation, and DPoP proof validation are
@@ -2245,54 +2256,60 @@ and the algorithm requirements in <a href="#global-requirements" class="auto int
             <dd class="break"></dd>
 <dt id="section-3.1.5-2.17">grant_types_supported</dt>
             <dd style="margin-left: 1.5em" id="section-3.1.5-2.18">
-              <p id="section-3.1.5-2.18.1">A JSON array of supported grant types. It MUST include
-<code>authorization_code</code>, and MUST include <code>refresh_token</code> when refresh
+              <p id="section-3.1.5-2.18.1">A JSON array of supported grant types. It MUST include\n    <code>authorization_code</code>, and MUST include <code>refresh_token</code> when refresh
 tokens are issued and <code>client_credentials</code> when that grant is supported.<a href="#section-3.1.5-2.18.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-3.1.5-2.19">revocation_endpoint</dt>
+<dt id="section-3.1.5-2.19">introspection_endpoint\_auth_methods_supported</dt>
             <dd style="margin-left: 1.5em" id="section-3.1.5-2.20">
-              <p id="section-3.1.5-2.20.1">The fully qualified URL of the server's revocation endpoint defined by
-<span><a href="#RFC7009" class="internal xref">OAuth 2.0 Token Revocation</a> [<a href="#RFC7009" class="cite xref">RFC7009</a>]</span><a href="#section-3.1.5-2.20.1" class="pilcrow">¶</a></p>
+              <p id="section-3.1.5-2.20.1">A JSON array of authentication methods supported by the introspection
+endpoint, as defined in <span>[<a href="#RFC8414" class="cite xref">RFC8414</a>]</span>. It MUST include at least one of
+    <code>private_key_jwt</code>, <code>tls_client_auth</code>, or <code>self_signed_tls_client_auth</code>.<a href="#section-3.1.5-2.20.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-3.1.5-2.21">introspection_endpoint</dt>
+<dt id="section-3.1.5-2.21">revocation_endpoint</dt>
             <dd style="margin-left: 1.5em" id="section-3.1.5-2.22">
-              <p id="section-3.1.5-2.22.1">The fully qualified URL of the server's introspection endpoint defined in
-<span><a href="#RFC7662" class="internal xref">OAuth 2.0 Token Introspection</a> [<a href="#RFC7662" class="cite xref">RFC7662</a>]</span><a href="#section-3.1.5-2.22.1" class="pilcrow">¶</a></p>
+              <p id="section-3.1.5-2.22.1">The fully qualified URL of the server's revocation endpoint defined by
+<span><a href="#RFC7009" class="internal xref">OAuth 2.0 Token Revocation</a> [<a href="#RFC7009" class="cite xref">RFC7009</a>]</span><a href="#section-3.1.5-2.22.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-3.1.5-2.23">tls_client_certificate_bound_access_tokens</dt>
+<dt id="section-3.1.5-2.23">introspection_endpoint</dt>
             <dd style="margin-left: 1.5em" id="section-3.1.5-2.24">
-              <p id="section-3.1.5-2.24.1">Boolean value indicating server support for mutual-TLS client certificate-bound access tokens as
+              <p id="section-3.1.5-2.24.1">The fully qualified URL of the server's introspection endpoint defined in
+<span><a href="#RFC7662" class="internal xref">OAuth 2.0 Token Introspection</a> [<a href="#RFC7662" class="cite xref">RFC7662</a>]</span><a href="#section-3.1.5-2.24.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.1.5-2.25">tls_client_certificate_bound_access_tokens</dt>
+            <dd style="margin-left: 1.5em" id="section-3.1.5-2.26">
+              <p id="section-3.1.5-2.26.1">Boolean value indicating server support for mutual-TLS client certificate-bound access tokens as
 defined in
 <span><a href="#RFC8705" class="internal xref">OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</a> [<a href="#RFC8705" class="cite xref">RFC8705</a>]</span>. If
-omitted, the default value is false.<a href="#section-3.1.5-2.24.1" class="pilcrow">¶</a></p>
+omitted, the default value is false.<a href="#section-3.1.5-2.26.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-3.1.5-2.25">mtls_endpoint_aliases</dt>
-            <dd style="margin-left: 1.5em" id="section-3.1.5-2.26">
-              <p id="section-3.1.5-2.26.1">A JSON object (a map of key-value pairs) containing alternative authorization server endpoints
+<dt id="section-3.1.5-2.27">mtls_endpoint_aliases</dt>
+            <dd style="margin-left: 1.5em" id="section-3.1.5-2.28">
+              <p id="section-3.1.5-2.28.1">A JSON object (a map of key-value pairs) containing alternative authorization server endpoints
 that, when present, an OAuth client intending to perform mutual TLS uses in preference to the
 conventional endpoints. Use of this parameter enables isolation of mTLS behavior to only clients
 intending to use mTLS for authentication or sender-constraining tokens. Usage of the parameter
 is specified in
-<span><a href="#RFC8705" class="internal xref">OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</a> [<a href="#RFC8705" class="cite xref">RFC8705</a>]</span><a href="#section-3.1.5-2.26.1" class="pilcrow">¶</a></p>
+<span><a href="#RFC8705" class="internal xref">OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</a> [<a href="#RFC8705" class="cite xref">RFC8705</a>]</span><a href="#section-3.1.5-2.28.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-3.1.5-2.27">dpop_signing_alg_values_supported</dt>
-            <dd style="margin-left: 1.5em" id="section-3.1.5-2.28">
-              <p id="section-3.1.5-2.28.1">REQUIRED when DPoP is supported. A nonempty JSON array of JWS algorithm
+<dt id="section-3.1.5-2.29">dpop_signing_alg_values_supported</dt>
+            <dd style="margin-left: 1.5em" id="section-3.1.5-2.30">
+              <p id="section-3.1.5-2.30.1">REQUIRED when DPoP is supported. A nonempty JSON array of JWS algorithm
 identifiers supported for DPoP proofs, as defined in Section 5.1 of
 <span>[<a href="#RFC9449" class="cite xref">RFC9449</a>]</span>. Algorithms used under this profile MUST satisfy
-<a href="#global-requirements" class="auto internal xref">Section 1.4</a>. This parameter has no boolean default value.<a href="#section-3.1.5-2.28.1" class="pilcrow">¶</a></p>
+<a href="#global-requirements" class="auto internal xref">Section 1.4</a>. This parameter has no boolean default value.<a href="#section-3.1.5-2.30.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-3.1.5-2.29">acr_values_supported</dt>
-            <dd style="margin-left: 1.5em" id="section-3.1.5-2.30">
-              <p id="section-3.1.5-2.30.1">OPTIONAL authorization-server metadata describing supported
+<dt id="section-3.1.5-2.31">acr_values_supported</dt>
+            <dd style="margin-left: 1.5em" id="section-3.1.5-2.32">
+              <p id="section-3.1.5-2.32.1">OPTIONAL authorization-server metadata describing supported
 authentication context class references, with the meaning specified
-in Section 7 of <span>[<a href="#RFC9470" class="cite xref">RFC9470</a>]</span>. This is not client-registration metadata.<a href="#section-3.1.5-2.30.1" class="pilcrow">¶</a></p>
+in Section 7 of <span>[<a href="#RFC9470" class="cite xref">RFC9470</a>]</span>. This is not client-registration metadata.<a href="#section-3.1.5-2.32.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 </dl>
@@ -2441,12 +2458,13 @@ Client authentication remains REQUIRED.<a href="#section-3.1.10-3" class="pilcro
 refresh-token binding to be replaced or removed. Refresh-token rotation
 and DPoP-key rotation are distinct operations. This profile does not define
 an in-band mechanism to rebind an existing refresh token to a new DPoP key.<a href="#section-3.1.10-4" class="pilcrow">¶</a></p>
-<p id="section-3.1.10-5">When a refresh token is not DPoP-key-bound, the client MAY use a different
-DPoP key in a subsequent refresh request. Subject to the other requirements
-of this profile, the authorization server MUST NOT reject that request
-solely because the DPoP key differs from one used previously. The newly
-issued DPoP-bound access token MUST be bound to the key in the validated
-proof accompanying that refresh request.<a href="#section-3.1.10-5" class="pilcrow">¶</a></p>
+<p id="section-3.1.10-5">Refresh tokens issued to confidential clients are sender-constrained 
+through client authentication, as described in Section 5 of <span>[<a href="#RFC9449" class="cite xref">RFC9449</a>]</span>, 
+and are not bound to a DPoP key. A client MAY use a different DPoP key in a 
+subsequent refresh request, and the authorization server MUST NOT reject 
+that request solely because the DPoP key differs from one used previously. 
+The newly issued DPoP-bound access token MUST be bound to the key in the 
+validated proof accompanying that refresh request.<a href="#section-3.1.10-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2459,16 +2477,23 @@ proof accompanying that refresh request.<a href="#section-3.1.10-5" class="pilcr
 <p id="section-3.2-1">Authorization servers respond to an Authorization Request from a client with an Authorization
 Response. The following fields MUST be included in the response:<a href="#section-3.2-1" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-3.2-2">
-          <dt id="section-3.2-2.1">state</dt>
+          <dt id="section-3.2-2.1">iss</dt>
           <dd style="margin-left: 1.5em" id="section-3.2-2.2">
-            <p id="section-3.2-2.2.1">REQUIRED. The value of the state parameter passed in in the authentication request. This value
-MUST match exactly.<a href="#section-3.2-2.2.1" class="pilcrow">¶</a></p>
+            <p id="section-3.2-2.2.1">REQUIRED. The iss parameter value is the issuer identifier of the authorization server that created 
+the authorization response, as defined in <span>[<a href="#RFC8414" class="cite xref">RFC8414</a>]</span>. Its value MUST be a URL that uses the https scheme 
+without any query or fragment components.<a href="#section-3.2-2.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-3.2-2.3">code</dt>
+<dt id="section-3.2-2.3">state</dt>
           <dd style="margin-left: 1.5em" id="section-3.2-2.4">
-            <p id="section-3.2-2.4.1">REQUIRED. The authorization code, a random string issued by the IdP to be used in the request to
-the token endpoint.<a href="#section-3.2-2.4.1" class="pilcrow">¶</a></p>
+            <p id="section-3.2-2.4.1">REQUIRED. The value of the state parameter passed in in the authentication request. This value
+MUST match exactly.<a href="#section-3.2-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-3.2-2.5">code</dt>
+          <dd style="margin-left: 1.5em" id="section-3.2-2.6">
+            <p id="section-3.2-2.6.1">REQUIRED. The authorization code, a random string issued by the IdP to be used in the request to
+the token endpoint.<a href="#section-3.2-2.6.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 </dl>
@@ -2524,7 +2549,7 @@ required claim.<a href="#section-3.3-3.10.1" class="pilcrow">¶</a></p>
           <dd class="break"></dd>
 <dt id="section-3.3-3.11">aud</dt>
           <dd style="margin-left: 1.5em" id="section-3.3-3.12">
-            <p id="section-3.3-3.12.1">REQUIRED. A nonempty JSON array identifying the protected resources
+            <p id="section-3.3-3.12.1">REQUIRED. A nonempty string or JSON array identifying the protected resources
 for which the access token is intended. The authorization server MUST
 determine the intended audience before issuing the token, as described
 in Section 3 of <span>[<a href="#RFC9068" class="cite xref">RFC9068</a>]</span>. Lack of an explicitly requested resource
@@ -2571,16 +2596,24 @@ fields:<a href="#section-3.3-5" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 </dl>
-<p id="section-3.3-7">Refresh tokens SHOULD be signed with <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> using the authorization
-server's access-token signing key. They need not contain the same claims
-as access tokens. The authorization server MUST distinguish refresh tokens
-from access tokens when validating them, in accordance with <span>[<a href="#RFC8725" class="cite xref">RFC8725</a>]</span>.
-Any confirmation information in a refresh token MUST represent the actual
+<p id="section-3.3-7">The format of refresh tokens is determined by the authorization server.
+Refresh tokens are intended for use only with the authorization server,
+as described in Section 1.5 of <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>.<a href="#section-3.3-7" class="pilcrow">¶</a></p>
+<p id="section-3.3-8">The authorization server MUST distinguish refresh tokens from access
+tokens and other token types when validating them. For JWT refresh
+tokens, the validation rules MUST be mutually exclusive with those for
+other JWT types issued by the authorization server, as described in
+Section 3.12 of <span>[<a href="#RFC8725" class="cite xref">RFC8725</a>]</span>.<a href="#section-3.3-8" class="pilcrow">¶</a></p>
+<p id="section-3.3-9">JWT refresh tokens SHOULD use an explicit, refresh-token-specific <code>typ</code>
+value, as described in Section 3.11 of <span>[<a href="#RFC8725" class="cite xref">RFC8725</a>]</span>. When explicit typing
+is used to distinguish token types, validation MUST require the expected
+refresh-token type.<a href="#section-3.3-9" class="pilcrow">¶</a></p>
+<p id="section-3.3-10">Any confirmation information in a refresh token MUST represent the actual
 refresh-token binding policy in <a href="#refresh-tokens" class="auto internal xref">Section 3.1.10</a>, rather than an
-assumption that the access-token binding also applies to the refresh token.<a href="#section-3.3-7" class="pilcrow">¶</a></p>
-<p id="section-3.3-8">The authorization server MAY encrypt access tokens and refresh tokens using <span><a href="#RFC7516" class="internal xref">JWE</a> [<a href="#RFC7516" class="cite xref">RFC7516</a>]</span> .
+assumption that the access-token binding also applies to the refresh token.<a href="#section-3.3-10" class="pilcrow">¶</a></p>
+<p id="section-3.3-11">The authorization server MAY encrypt access tokens and refresh tokens using <span><a href="#RFC7516" class="internal xref">JWE</a> [<a href="#RFC7516" class="cite xref">RFC7516</a>]</span> .
 Encrypted access tokens MUST be encrypted using the public key of the protected resource. Encrypted
-refresh tokens MUST be encrypted using the authorization server's public key.<a href="#section-3.3-8" class="pilcrow">¶</a></p>
+refresh tokens MUST be encrypted using the authorization server's public key.<a href="#section-3.3-11" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="TokenLifetimes">
@@ -3042,8 +3075,12 @@ mitigations in Section 17 of <span><a href="#OpenID.Core" class="internal xref">
 <span class="refAuthor">Jones, M.B.</span>, <span class="refAuthor">Hunt, P.</span>, and <span class="refAuthor">A. Parecki</span>, <span class="refTitle">"OAuth 2.0 Protected Resource Metadata"</span>, <span class="seriesInfo">RFC 9728</span>, <span class="seriesInfo">DOI 10.17487/RFC9728</span>, <time datetime="2025-04" class="refDate">April 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9728">https://www.rfc-editor.org/rfc/rfc9728</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9864">[RFC9864]</dt>
-    <dd>
+      <dd>
 <span class="refAuthor">Jones, M.B.</span> and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)"</span>, <span class="seriesInfo">RFC 9864</span>, <span class="seriesInfo">DOI 10.17487/RFC9864</span>, <time datetime="2025-10" class="refDate">October 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9864">https://www.rfc-editor.org/rfc/rfc9864</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10070">[RFC10070]</dt>
+    <dd>
+<span class="refAuthor">Jones, M.B.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Mortimore, C.</span>, and <span class="refAuthor">F. Skokan</span>, <span class="refTitle">"Updates to OAuth 2.0 JSON Web Token (JWT) Client Authentication and Assertion-Based Authorization Grants"</span>, <span class="seriesInfo">RFC 10070</span>, <span class="seriesInfo">DOI 10.17487/RFC10070</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10070">https://www.rfc-editor.org/rfc/rfc10070</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
