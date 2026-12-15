@@ -189,6 +189,7 @@ normative:
   RFC9700:
   RFC9728:
   RFC9864:
+  RFC10070:
 
 --- abstract
 
